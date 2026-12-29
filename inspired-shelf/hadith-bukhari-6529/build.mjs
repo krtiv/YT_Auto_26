@@ -163,8 +163,8 @@ html += `<section class="scene dark s-end" id="s-end">
   <div class="gridbg"></div>
   <div class="content">
     <img id="logo" src="assets/logo.svg" alt="The Inspired Shelf">
-    <div class="handle">${fb}<span>facebook.com/theinspiredshelf</span></div>
-    <div class="handle">${yt}<span>youtube.com/@theinspiredshelf</span></div>
+    <div class="handle">${fb}<span>@theinspiredshelf</span></div>
+    <div class="handle">${yt}<span>@theinspiredshelf</span></div>
   </div>
 </section>\n`;
 add(`tl.fromTo("#s-end",{autoAlpha:0},{autoAlpha:1,duration:0.7,ease:"power2.out",immediateRender:false},${endStart});`);
@@ -175,6 +175,24 @@ add(`tl.set(["#logo","#s-end .handle"],{opacity:0},0);`);
 add(`tl.fromTo("#s-end .content",{scale:1},{scale:1.04,duration:${END},ease:"none"},${endStart});`);
 cues.push({ t: endStart, type: "whoosh" }, { t: n(endStart + 1.1), type: "pop" }, { t: n(endStart + 1.35), type: "pop" });
 const total = n(endStart + END);
+
+// Persistent logo (top right) and handles (bottom corners), from scene 2 to the one before the end card.
+const icon = (svg) => svg.replace('width="54" height="54"', 'width="38" height="38"');
+const chrome = (mode, logo) => `<div class="chrome c-${mode}"><img class="corner" src="assets/${logo}.svg" alt="">
+  <div class="foot l">${icon(fb)}<span>@theinspiredshelf</span></div><div class="foot r">${icon(yt)}<span>@theinspiredshelf</span></div></div>`;
+const chromeHtml = chrome("light", "logo-dark") + chrome("dark", "logo");
+let shown = null;
+scenes.forEach((sc, i) => {
+  if (i === 0) return;
+  const at = tl.join("\n").match(new RegExp(`fromTo\\("#s-${sc.id}",\\{autoAlpha:0.*?immediateRender:false\\},([\\d.]+)\\)`))[1];
+  const mode = sc.dark ? "dark" : "light";
+  if (mode === shown) return;
+  add(`tl.to(".c-${mode}",{autoAlpha:1,duration:0.4,ease:"none"},${at});`);
+  if (shown) add(`tl.to(".c-${shown}",{autoAlpha:0,duration:0.4,ease:"none"},${at});`);
+  shown = mode;
+});
+add(`tl.to(".c-${shown}",{autoAlpha:0,duration:0.4,ease:"none"},${endStart});`);
+
 
 const face = (fam, file, w, range) =>
   `@font-face{font-family:${fam};font-weight:${w};src:url(assets/${file}.woff2) format("woff2");unicode-range:${range}}`;
@@ -222,12 +240,17 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#100e0b}
 #logo{width:800px;margin-bottom:130px}
 .handle{display:flex;align-items:center;gap:24px;font:500 42px Body;margin:20px 0}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 66%,rgba(20,14,4,.13))}
+.chrome{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}
+.corner{position:absolute;top:40px;right:30px;width:200px}
+.foot{position:absolute;bottom:50px;display:flex;align-items:center;gap:12px;font:700 30px Body}
+.foot.l{left:30px}.foot.r{right:30px}
+.c-light{color:#17140f}.c-dark{color:#fbf7ee}
 .grain{position:absolute;inset:-100px;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url(assets/grain.png)}
 .leak{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 90% 10%,#ffe3a1,rgba(230,140,40,.55) 30%,transparent 65%)}
 </style></head>
 <body>
 <div id="main" data-composition-id="main" data-start="0" data-duration="${total}" data-width="${W}" data-height="${H}">
-${html}<div class="leak"></div><div class="vig"></div><div class="grain"></div>
+${html}<div class="leak"></div><div class="vig"></div><div class="grain"></div>${chromeHtml}
 </div>
 <script>
 window.__timelines = window.__timelines || {};

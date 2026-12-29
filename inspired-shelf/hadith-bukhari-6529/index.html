@@ -39,6 +39,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#100e0b}
 #logo{width:800px;margin-bottom:130px}
 .handle{display:flex;align-items:center;gap:24px;font:500 42px Body;margin:20px 0}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 66%,rgba(20,14,4,.13))}
+.chrome{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}
+.corner{position:absolute;top:40px;right:30px;width:200px}
+.foot{position:absolute;bottom:50px;display:flex;align-items:center;gap:12px;font:700 30px Body}
+.foot.l{left:30px}.foot.r{right:30px}
+.c-light{color:#17140f}.c-dark{color:#fbf7ee}
 .grain{position:absolute;inset:-100px;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background:url(assets/grain.png)}
 .leak{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle at 90% 10%,#ffe3a1,rgba(230,140,40,.55) 30%,transparent 65%)}
 </style></head>
@@ -108,11 +113,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#100e0b}
   <div class="gridbg"></div>
   <div class="content">
     <img id="logo" src="assets/logo.svg" alt="The Inspired Shelf">
-    <div class="handle"><svg viewBox="0 0 24 24" width="54" height="54"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.45-3.5h-3.35V9.7c0-1 .3-1.7 1.75-1.7h1.75V4.85c-.3-.05-1.35-.13-2.55-.13-2.55 0-4.25 1.55-4.25 4.4v2.8H7.2v3.5h2.9V24z"/></svg><span>facebook.com/theinspiredshelf</span></div>
-    <div class="handle"><svg viewBox="0 0 24 24" width="54" height="54"><rect y="3.6" width="24" height="16.8" rx="4.6" fill="#f00"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span>youtube.com/@theinspiredshelf</span></div>
+    <div class="handle"><svg viewBox="0 0 24 24" width="54" height="54"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.45-3.5h-3.35V9.7c0-1 .3-1.7 1.75-1.7h1.75V4.85c-.3-.05-1.35-.13-2.55-.13-2.55 0-4.25 1.55-4.25 4.4v2.8H7.2v3.5h2.9V24z"/></svg><span>@theinspiredshelf</span></div>
+    <div class="handle"><svg viewBox="0 0 24 24" width="54" height="54"><rect y="3.6" width="24" height="16.8" rx="4.6" fill="#f00"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span>@theinspiredshelf</span></div>
   </div>
 </section>
-<div class="leak"></div><div class="vig"></div><div class="grain"></div>
+<div class="leak"></div><div class="vig"></div><div class="grain"></div><div class="chrome c-light"><img class="corner" src="assets/logo-dark.svg" alt="">
+  <div class="foot l"><svg viewBox="0 0 24 24" width="38" height="38"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.45-3.5h-3.35V9.7c0-1 .3-1.7 1.75-1.7h1.75V4.85c-.3-.05-1.35-.13-2.55-.13-2.55 0-4.25 1.55-4.25 4.4v2.8H7.2v3.5h2.9V24z"/></svg><span>@theinspiredshelf</span></div><div class="foot r"><svg viewBox="0 0 24 24" width="38" height="38"><rect y="3.6" width="24" height="16.8" rx="4.6" fill="#f00"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span>@theinspiredshelf</span></div></div><div class="chrome c-dark"><img class="corner" src="assets/logo.svg" alt="">
+  <div class="foot l"><svg viewBox="0 0 24 24" width="38" height="38"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.45-3.5h-3.35V9.7c0-1 .3-1.7 1.75-1.7h1.75V4.85c-.3-.05-1.35-.13-2.55-.13-2.55 0-4.25 1.55-4.25 4.4v2.8H7.2v3.5h2.9V24z"/></svg><span>@theinspiredshelf</span></div><div class="foot r"><svg viewBox="0 0 24 24" width="38" height="38"><rect y="3.6" width="24" height="16.8" rx="4.6" fill="#f00"/><path d="M9.6 8.4v7.2l6.3-3.6z" fill="#fff"/></svg><span>@theinspiredshelf</span></div></div>
 </div>
 <script>
 window.__timelines = window.__timelines || {};
@@ -599,6 +606,24 @@ tl.fromTo("#logo",{opacity:0,scale:0.82,filter:"blur(18px)"},{opacity:1,scale:1,
 tl.fromTo("#s-end .handle",{opacity:0,y:60},{opacity:1,y:0,duration:0.7,stagger:0.25,ease:"power3.out",immediateRender:false},88.16);
 tl.set(["#logo","#s-end .handle"],{opacity:0},0);
 tl.fromTo("#s-end .content",{scale:1},{scale:1.04,duration:6.5,ease:"none"},87.06);
+tl.to(".c-light",{autoAlpha:1,duration:0.4,ease:"none"},6.38);
+tl.to(".c-dark",{autoAlpha:1,duration:0.4,ease:"none"},13.18);
+tl.to(".c-light",{autoAlpha:0,duration:0.4,ease:"none"},13.18);
+tl.to(".c-light",{autoAlpha:1,duration:0.4,ease:"none"},18.32);
+tl.to(".c-dark",{autoAlpha:0,duration:0.4,ease:"none"},18.32);
+tl.to(".c-dark",{autoAlpha:1,duration:0.4,ease:"none"},32.06);
+tl.to(".c-light",{autoAlpha:0,duration:0.4,ease:"none"},32.06);
+tl.to(".c-light",{autoAlpha:1,duration:0.4,ease:"none"},38.14);
+tl.to(".c-dark",{autoAlpha:0,duration:0.4,ease:"none"},38.14);
+tl.to(".c-dark",{autoAlpha:1,duration:0.4,ease:"none"},53.44);
+tl.to(".c-light",{autoAlpha:0,duration:0.4,ease:"none"},53.44);
+tl.to(".c-light",{autoAlpha:1,duration:0.4,ease:"none"},63.84);
+tl.to(".c-dark",{autoAlpha:0,duration:0.4,ease:"none"},63.84);
+tl.to(".c-dark",{autoAlpha:1,duration:0.4,ease:"none"},71.5);
+tl.to(".c-light",{autoAlpha:0,duration:0.4,ease:"none"},71.5);
+tl.to(".c-light",{autoAlpha:1,duration:0.4,ease:"none"},78.44);
+tl.to(".c-dark",{autoAlpha:0,duration:0.4,ease:"none"},78.44);
+tl.to(".c-light",{autoAlpha:0,duration:0.4,ease:"none"},87.06);
 {const at="qiyamah";const when=typeof at==="number"?at:tl.getTweensOf("#s-"+at)[0].startTime();tl.fromTo(".leak",{opacity:0},{opacity:.7,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},Math.max(0,when-.2));}
 {const at="command";const when=typeof at==="number"?at:tl.getTweensOf("#s-"+at)[0].startTime();tl.fromTo(".leak",{opacity:0},{opacity:.7,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},Math.max(0,when-.2));}
 {const at="sahaba";const when=typeof at==="number"?at:tl.getTweensOf("#s-"+at)[0].startTime();tl.fromTo(".leak",{opacity:0},{opacity:.7,duration:.35,yoyo:true,repeat:1,ease:"sine.inOut",immediateRender:false},Math.max(0,when-.2));}
