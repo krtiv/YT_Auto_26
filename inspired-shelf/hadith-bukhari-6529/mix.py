@@ -62,7 +62,7 @@ with wave.open("sfx.wav", "wb") as w:
     w.writeframes((fx * 32767).astype(np.int16).tobytes())
 
 graph = (
-    f"[1:a]atrim=0:{total},loudnorm=I=-16:TP=-2:LRA=11,aresample={SR},"
+    f"[1:a]atrim=0:{total},loudnorm=I=-16:TP=-2:LRA=11,aresample={SR},volume=0.5,"
     f"afade=t=in:d=0.8,afade=t=out:st={total - 3}:d=3[m];"
     f"[2:a]aresample={SR},pan=stereo|c0=c0|c1=c0[f];"
     "[m][f]amix=inputs=2:normalize=0,alimiter=limit=0.89:level=false[a]"
