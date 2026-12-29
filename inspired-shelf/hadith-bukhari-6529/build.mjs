@@ -163,7 +163,7 @@ html += `<section class="scene dark s-end" id="s-end">
   <div class="gridbg"></div>
   <div class="content">
     <img id="logo" src="assets/logo.svg" alt="The Inspired Shelf">
-    <div class="handle">${fb}<span>@theinspiredshelf</span></div>
+    <div class="handle">${fb}<span>theinspiredshelf</span></div>
     <div class="handle">${yt}<span>@theinspiredshelf</span></div>
   </div>
 </section>\n`;
@@ -179,7 +179,7 @@ const total = n(endStart + END);
 // Persistent logo (top right) and handles (bottom corners), from scene 2 to the one before the end card.
 const icon = (svg) => svg.replace('width="54" height="54"', 'width="38" height="38"');
 const chrome = (mode, logo) => `<div class="chrome c-${mode}"><img class="corner" src="assets/${logo}.svg" alt="">
-  <div class="foot l">${icon(fb)}<span>@theinspiredshelf</span></div><div class="foot r">${icon(yt)}<span>@theinspiredshelf</span></div></div>`;
+  <div class="foot l">${icon(fb)}<span>theinspiredshelf</span></div><div class="foot r">${icon(yt)}<span>@theinspiredshelf</span></div></div>`;
 const chromeHtml = chrome("light", "logo-dark") + chrome("dark", "logo");
 let shown = null;
 scenes.forEach((sc, i) => {
