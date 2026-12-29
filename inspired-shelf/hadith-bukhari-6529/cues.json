@@ -1,0 +1,129 @@
+{
+ "total": 93.56,
+ "cues": [
+  {
+   "t": 2.72,
+   "type": "swipe"
+  },
+  {
+   "t": 0.25,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.9,
+   "type": "pop"
+  },
+  {
+   "t": 6.38,
+   "type": "whoosh"
+  },
+  {
+   "t": 8,
+   "type": "swipe"
+  },
+  {
+   "t": 13.18,
+   "type": "whoosh"
+  },
+  {
+   "t": 15.52,
+   "type": "swipe"
+  },
+  {
+   "t": 18.32,
+   "type": "whoosh"
+  },
+  {
+   "t": 24.34,
+   "type": "swipe"
+  },
+  {
+   "t": 26.42,
+   "type": "whoosh"
+  },
+  {
+   "t": 30.56,
+   "type": "swipe"
+  },
+  {
+   "t": 32.06,
+   "type": "whoosh"
+  },
+  {
+   "t": 35.34,
+   "type": "swipe"
+  },
+  {
+   "t": 38.14,
+   "type": "whoosh"
+  },
+  {
+   "t": 42.36,
+   "type": "swipe"
+  },
+  {
+   "t": 45.16,
+   "type": "whoosh"
+  },
+  {
+   "t": 48.44,
+   "type": "swipe"
+  },
+  {
+   "t": 49.6,
+   "type": "swipe"
+  },
+  {
+   "t": 51,
+   "type": "pop"
+  },
+  {
+   "t": 53.44,
+   "type": "whoosh"
+  },
+  {
+   "t": 61.98,
+   "type": "swipe"
+  },
+  {
+   "t": 63.84,
+   "type": "whoosh"
+  },
+  {
+   "t": 69.28,
+   "type": "swipe"
+  },
+  {
+   "t": 71.5,
+   "type": "whoosh"
+  },
+  {
+   "t": 74.2,
+   "type": "swipe"
+  },
+  {
+   "t": 74.32,
+   "type": "shimmer"
+  },
+  {
+   "t": 78.44,
+   "type": "whoosh"
+  },
+  {
+   "t": 81,
+   "type": "swipe"
+  },
+  {
+   "t": 87.06,
+   "type": "whoosh"
+  },
+  {
+   "t": 88.16,
+   "type": "pop"
+  },
+  {
+   "t": 88.41,
+   "type": "pop"
+  }
+ ]
+}
