@@ -30,11 +30,7 @@ export const art: Record<string, () => React.ReactNode> = {
   glare: () => (<><Sky/>
     <path d="M330 620 L750 620 L1080 1450 L0 1450Z" fill={C.road}/>
     <Glare x={540} y={850} r={620}/>
-    {/* rider's eyes behind visor */}
-    <g transform="translate(540 1250)">
-      <path d="M-360 -90 Q0 -210 360 -90 Q340 140 120 110 Q0 40 -120 110 Q-340 140 -360 -90Z" fill={C.ink} stroke={C.amber} strokeWidth="18"/>
-      {[-175,175].map(e => <g key={e} transform={`translate(${e} -20)`}><path d="M-105 0 Q0 -80 105 0 Q0 60 -105 0Z" fill="#fff"/><circle r="30" fill={C.ink}/><circle cx="10" cy="-10" r="10" fill="#fff"/><path d="M-110 -6 Q0 -70 110 -6" stroke={C.skin} strokeWidth="26" fill="none" strokeLinecap="round"/></g>)}
-    </g></>),
+</>),
 
   hidden: () => (<><Sky/><Ground/>
     <Person x={540} y={1330} s={1.35} bag/>
@@ -78,7 +74,7 @@ export const art: Record<string, () => React.ReactNode> = {
     <path d="M300 1500 Q540 1230 780 1500Z" fill={C.blue}/><rect x="485" y="1150" width="110" height="160" fill={C.skin}/>
     <ellipse cx="540" cy="990" rx="185" ry="215" fill={C.skin}/>
     <path d="M400 1070 Q540 1270 680 1070 Q680 1210 540 1225 Q400 1210 400 1070Z" fill={C.ink} opacity="0.85"/>
-    <circle cx="470" cy="985" r="15" fill={C.ink}/><circle cx="610" cy="985" r="15" fill={C.ink}/><path d="M490 1090 Q540 1125 590 1090" stroke="#fff" strokeWidth="11" fill="none"/>
+    <path d="M490 1090 Q540 1125 590 1090" stroke="#fff" strokeWidth="11" fill="none"/>
     <path d="M300 930 C280 560 800 560 780 930 Q540 850 300 930Z" fill={C.amber}/>
     <path d="M370 760 Q480 650 640 690" stroke="#fff" strokeWidth="28" fill="none" opacity="0.5" strokeLinecap="round"/>
     <path d="M335 915 Q370 1230 540 1250 Q710 1230 745 915" stroke="#111" strokeWidth="30" fill="none"/>
@@ -88,13 +84,13 @@ export const art: Record<string, () => React.ReactNode> = {
   family: () => (<><Sky/><Ground y={1400}/>
     <path d="M110 760 L540 500 L970 760Z" fill="#6b3f4a"/><rect x="170" y="750" width="740" height="650" fill={C.wall}/>
     <rect x="260" y="850" width="560" height="440" rx="20" fill={C.warm}/>
-    <svg x="260" y="850" width="560" height="440" viewBox="0 0 560 440"><Person x={190} y={520} s={1.15} shirt="#b4466f"/><Person x={390} y={520} s={0.82} shirt={C.blue}/></svg>
+    <svg x="260" y="850" width="560" height="440" viewBox="0 0 560 440"><Person x={190} y={520} s={1.15} shirt="#b4466f" eyes={false}/><Person x={390} y={520} s={0.82} shirt={C.blue} eyes={false}/></svg>
     <path d="M540 850 V1290 M260 1070 H820" stroke={C.wall} strokeWidth="14" opacity="0.55"/>
     <rect x="240" y="1290" width="600" height="28" fill="#2d2234"/></>),
 
   child: () => (<><Sky/><Ground/>
     <circle cx="540" cy="950" r="460" fill={C.amber} opacity="0.12"/>
-    <Person x={340} y={1360} s={1.7} shirt={C.blue} helmet/><Person x={750} y={1360} s={1.05} shirt={C.amber} helmet/></>),
+    <Person x={340} y={1360} s={1.7} shirt={C.blue} helmet eyes={false}/><Person x={750} y={1360} s={1.05} shirt={C.amber} helmet eyes={false}/></>),
 };
 
 export type Scene = {id:string; from:number; to:number; kicker:string; hero:string; accent:string; sub:string; motion:string};

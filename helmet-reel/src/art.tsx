@@ -42,7 +42,7 @@ export const Rider = ({x, y, s = 1, flip = false, shirt = C.blue}: {x:number;y:n
     <Helmet x={10} y={-345} strap/>
   </g>);
 
-export const Person = ({x, y, s = 1, shirt = C.green, helmet = false, bag = false}: {x:number;y:number;s?:number;shirt?:string;helmet?:boolean;bag?:boolean}) => (
+export const Person = ({x, y, s = 1, shirt = C.green, helmet = false, bag = false, eyes = true}: {x:number;y:number;s?:number;shirt?:string;helmet?:boolean;bag?:boolean;eyes?:boolean}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M-22 -130 L-38 0 M22 -130 L40 0" stroke="#2b3450" strokeWidth="30" strokeLinecap="round"/>
     <path d="M0 -255 L0 -130" stroke={shirt} strokeWidth="80" strokeLinecap="round"/>
@@ -50,6 +50,6 @@ export const Person = ({x, y, s = 1, shirt = C.green, helmet = false, bag = fals
     {bag && <rect x="50" y="-158" width="50" height="62" rx="10" fill={C.amber}/>}
     <circle cx="0" cy="-330" r="44" fill={C.skin}/>
     {helmet ? <Helmet x={0} y={-345} s={0.95} strap/> : <path d="M-44 -340 Q0 -405 44 -340 Q20 -362 -44 -340Z" fill={C.ink}/>}
-    <circle cx="-14" cy="-326" r="5" fill={C.ink}/><circle cx="16" cy="-326" r="5" fill={C.ink}/>
+    {eyes && <><circle cx="-14" cy="-326" r="5" fill={C.ink}/><circle cx="16" cy="-326" r="5" fill={C.ink}/></>}
     <path d="M-14 -306 Q0 -296 16 -306" stroke={C.ink} strokeWidth="4" fill="none"/>
   </g>);
