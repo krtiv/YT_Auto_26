@@ -2,6 +2,7 @@ import React, {useEffect, useState} from "react";
 import { AbsoluteFill, Composition, continueRender, delayRender, registerRoot, staticFile } from "remotion";
 import { Reel, TOTAL } from "./Reel";
 import { Frame } from "./Frame";
+import { Frame as Wide } from "./wide/Frame";
 
 const faces = ["bengali","latin"].flatMap(s => ["500","700"].map(w =>
   new FontFace("Hind", `url(${staticFile(`hind-siliguri-${s}-${w}-normal.woff2`)})`, {weight: w,
@@ -17,9 +18,11 @@ const Board: React.FC<{id:string}> = ({id}) => {
   return <Frame id={id} t={99}/>;
 };
 
+const WideBoard: React.FC<{id:string}> = ({id}) => { useFonts(); return <Wide id={id}/>; };
 const Video: React.FC = () => { useFonts(); return <Reel/>; };
 
 registerRoot(() => <>
   <Composition id="Board" component={Board} width={1080} height={1920} fps={30} durationInFrames={1} defaultProps={{id:"night"}}/>
+  <Composition id="WideBoard" component={WideBoard} width={1920} height={1080} fps={30} durationInFrames={1} defaultProps={{id:"salam"}}/>
   <Composition id="Reel" component={Video} width={1080} height={1920} fps={30} durationInFrames={TOTAL}/>
 </>);

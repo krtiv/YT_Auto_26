@@ -28,18 +28,19 @@ export const Helmet = ({x, y, s = 1, color = C.amber, strap = false}: {x:number;
   </g>);
 
 /** side view, faces right; flip for left. origin = between wheels on ground */
-export const Rider = ({x, y, s = 1, flip = false, shirt = C.blue}: {x:number;y:number;s?:number;flip?:boolean;shirt?:string}) => (
+export const Rider = ({x, y, s = 1, flip = false, shirt = C.blue, empty = false}: {x:number;y:number;s?:number;flip?:boolean;shirt?:string;empty?:boolean}) => (
   <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
     {[-120,125].map(w => <g key={w}><circle cx={w} cy="-60" r="62" fill={C.ink} stroke={C.steel} strokeWidth="12"/><circle cx={w} cy="-60" r="16" fill={C.steel}/></g>)}
     <path d="M-120 -60 L-60 -130 L60 -140 L125 -60" stroke={C.steel} strokeWidth="18" fill="none"/>
     <path d="M-135 -150 L-20 -150 Q20 -190 80 -170 L95 -110 L-40 -90 Z" fill={C.red}/>
     <path d="M125 -60 L85 -200 L60 -215" stroke={C.steel} strokeWidth="14" fill="none" strokeLinecap="round"/>
     <circle cx="103" cy="-172" r="22" fill="#fff6d5"/>
+    {!empty && <>
     <path d="M-60 -165 L30 -150 L40 -70" stroke="#2b3450" strokeWidth="34" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     <path d="M-55 -175 L-5 -285" stroke={shirt} strokeWidth="66" strokeLinecap="round"/>
     <path d="M-8 -270 L30 -225 L70 -215" stroke={shirt} strokeWidth="28" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     <rect x="-5" y="-325" width="28" height="30" fill={C.skin}/>
-    <Helmet x={10} y={-345} strap/>
+    <Helmet x={10} y={-345} strap/></>}
   </g>);
 
 export const Person = ({x, y, s = 1, shirt = C.green, helmet = false, bag = false, eyes = true, helmetDrop = 0}: {x:number;y:number;s?:number;shirt?:string;helmet?:boolean;bag?:boolean;eyes?:boolean;helmetDrop?:number}) => (
