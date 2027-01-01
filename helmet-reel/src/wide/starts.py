@@ -20,3 +20,22 @@ for k, s in enumerate(scenes):
 for k in range(len(out)-1): out[k]["to"] = out[k+1]["from"]
 json.dump(out, open("src/wide/timeline.json","w"), ensure_ascii=False)
 for x in out: print(x["id"], x["from"], x["to"], x["say"][:30])
+
+# subtitle cues: split into clauses, timed from the spoken words
+def chunks(t):
+    for sent in re.split(r'(?<=[।?!])["]?\s+', t):
+        buf = ""
+        for part in re.split(r'(?<=,)\s+', sent):
+            if buf and len(buf) + len(part) > 70: yield buf; buf = part
+            else: buf = (buf + " " + part).strip()
+        if buf: yield buf
+cues, cur = [], 0
+for c in chunks(" ".join(text.split())):
+    flat = text.replace("\n", " ")
+    i = flat.index(c.split()[0], cur); cur = i + len(c)
+    ws = [x for x in pos if i <= x[0] < i + len(c)]
+    if ws: cues.append([ws[0][1], ws[-1][2], c])
+for k in range(len(cues)-1):
+    if cues[k+1][0] - cues[k][1] < 1.0: cues[k][1] = cues[k+1][0]
+json.dump(cues, open("src/wide/cues.json","w"), ensure_ascii=False)
+print(len(cues), "cues")
